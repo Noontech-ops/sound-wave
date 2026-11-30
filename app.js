@@ -13,6 +13,10 @@
   const sensitivitySlider = document.getElementById('sensitivity');
   const themeToggle = document.getElementById('theme-toggle');
   const stopBtn = document.getElementById('stop-btn');
+
+  if (!document.documentElement.getAttribute('data-theme')) {
+    document.documentElement.setAttribute('data-theme', 'dark');
+  }
   const modeBtns = document.querySelectorAll('.mode-btn');
 
   let pitchInterval = null;
@@ -51,10 +55,10 @@
   themeToggle.addEventListener('click', function () {
     const root = document.documentElement;
     const current = root.getAttribute('data-theme');
-    if (current === 'dark') {
-      root.setAttribute('data-theme', 'light');
-    } else {
+    if (current === 'light') {
       root.setAttribute('data-theme', 'dark');
+    } else {
+      root.setAttribute('data-theme', 'light');
     }
   });
 

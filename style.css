@@ -15,26 +15,27 @@
   --error: #e74c3c;
   --volume-hue: 260;
   --volume-saturation: 15%;
+  color-scheme: dark light;
 }
 
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme="dark"]) {
-    --bg: #f5f5fa;
-    --bg-secondary: #ebebf0;
-    --surface: #ffffff;
-    --border: #d0d0e0;
-    --text: #1a1a2e;
-    --text-secondary: #6666880;
-    --accent: #5a4bd4;
-    --accent-glow: rgba(90, 75, 212, 0.2);
-    --btn-bg: #5a4bd4;
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0a0a0f;
+    --bg-secondary: #12121a;
+    --surface: #1a1a26;
+    --border: #2a2a3a;
+    --text: #e8e8f0;
+    --text-secondary: #8888a0;
+    --accent: #6c5ce7;
+    --accent-glow: rgba(108, 92, 231, 0.3);
+    --btn-bg: #6c5ce7;
     --btn-text: #ffffff;
-    --btn-hover: #6a5be4;
-    --btn-secondary-bg: #e0e0ea;
-    --btn-secondary-text: #4a4a60;
-    --error: #d63031;
+    --btn-hover: #7c6cf7;
+    --btn-secondary-bg: #2a2a3a;
+    --btn-secondary-text: #c0c0d0;
+    --error: #e74c3c;
     --volume-hue: 260;
-    --volume-saturation: 8%;
+    --volume-saturation: 15%;
   }
 }
 
@@ -203,31 +204,19 @@ header h1 {
   background: var(--surface);
 }
 
-/* Theme toggle icons */
-:root[data-theme="light"] .icon-sun,
-:root:not([data-theme]) .icon-sun {
-  display: none;
-}
-:root[data-theme="dark"] .icon-moon {
-  display: none;
-}
-:root[data-theme="light"] .icon-moon {
-  display: block;
-}
-:root[data-theme="dark"] .icon-sun {
-  display: block;
-}
-
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme]) .icon-moon { display: block; }
-  :root:not([data-theme]) .icon-sun { display: none; }
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) .icon-sun { display: block; }
-  :root:not([data-theme]) .icon-moon { display: none; }
-}
+/* Theme toggle icons — dark first: show sun (to switch to light) */
+.icon-moon { display: none; }
+.icon-sun { display: block; }
+:root[data-theme="light"] .icon-sun { display: none; }
+:root[data-theme="light"] .icon-moon { display: block; }
+:root[data-theme="dark"] .icon-moon { display: none; }
+:root[data-theme="dark"] .icon-sun { display: block; }
 
 /* Main UI */
+main[hidden] {
+  display: none !important;
+}
+
 main {
   flex: 1;
   display: flex;
