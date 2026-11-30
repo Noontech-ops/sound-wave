@@ -1,6 +1,6 @@
 # Sound Wave
 
-A real-time voice visualizer that turns your microphone input into stunning visual art. Six distinct visualization modes, real-time pitch detection with musical note display, and a volume-reactive interface.
+A real-time voice visualizer with six Canvas-rendered modes, autocorrelation pitch detection, and volume-reactive UI.
 
 **[Live Demo](https://noontech-ops.github.io/sound-wave/)**
 
